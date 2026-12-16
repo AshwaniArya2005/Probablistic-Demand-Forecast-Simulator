@@ -1,10 +1,12 @@
 # Probabilistic Demand Forecasting & Inventory Policy Simulator
 
+**Live demo:** [probablistic-demand-forecast-simula.vercel.app](https://probablistic-demand-forecast-simula.vercel.app)
+
 Forecasts the **distribution** of demand over a protection interval (7, 10 or 14 days) for retail item-store series, and is designed to compare
 inventory ordering policies that use those forecasts in a historical replay. Built on the M5 (Walmart) data, 300 California series.
 
 **Status: work in progress.** Data preparation, features, baselines, point and quantile models, their evaluation on the tuning folds, the explanation
-layer and the planner-facing quantities (reorder point, safety stock, stockout-risk label) are done (phases 2 to 9). The base-case inventory replay, its sensitivities and the forecast-accuracy report have been run on the test window (phase 10, frozen as **v1**). A static dashboard and an Express API serving those precomputed results are built and tested locally (see *The demo* below); **they are not deployed yet**.
+layer and the planner-facing quantities (reorder point, safety stock, stockout-risk label) are done (phases 2 to 9). The base-case inventory replay, its sensitivities and the forecast-accuracy report have been run on the test window (phase 10, frozen as **v1**). A static dashboard, an Express API and a FastAPI model service serving those precomputed results (plus a live model check) are deployed — see *The demo* below.
 **Inventory results are historical replays under stated assumptions (no real stock, lead-time or cost data exist), not claims about a real retailer.** Every number in this file comes
 from a logged run; the decision log and the pre-registered rules are in [`docs/design.md`](docs/design.md), the run outputs in [`docs/results/`](docs/results/).
 
