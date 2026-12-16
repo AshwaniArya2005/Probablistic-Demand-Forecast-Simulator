@@ -9,9 +9,22 @@ from config import ROOT
 
 
 @pytest.fixture(scope="module")
-def snap():
+def snap(tmp_path_factory):
+    # build into a temp root: the tests must never rewrite the committed web/snapshot.json
+    out = tmp_path_factory.mktemp("demo")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(b, "ROOT", out)
+        b.build()
+    return json.loads((out / "web" / "snapshot.json").read_text(encoding="utf-8"))
+
+
+def test_a_rebuild_keeps_the_explanations_already_in_the_snapshot(tmp_path, monkeypatch):
+    path = tmp_path / "web" / "snapshot.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps({"explanations": {"themes": [{"theme": "calendar"}]}}), encoding="utf-8")
+    monkeypatch.setattr(b, "ROOT", tmp_path)
     b.build()
-    return json.loads((ROOT / "web" / "snapshot.json").read_text(encoding="utf-8"))
+    assert json.loads(path.read_text(encoding="utf-8")).get("explanations") == {"themes": [{"theme": "calendar"}]}
 
 
 def test_the_data_version_matches_the_express_service(snap):
@@ -43,7 +56,10 @@ def test_the_caveats_and_null_tests_are_shipped(snap):
     assert {r["demand"].split(" ")[0] for r in snap["null_tests"]["test"]} == {"real", "BLOCK", "SWAP"}
 
 
-def test_the_snapshot_contains_no_m5_rows_or_series_ids(snap):
+@pytest.mark.parametrize("which", ["rebuilt", "shipped"])
+def test_the_snapshot_contains_no_m5_rows_or_series_ids(snap, which):
+    if which == "shipped":                                                   # the file that is actually published, hand edits included
+        snap = json.loads((ROOT / "web" / "snapshot.json").read_text(encoding="utf-8"))
     text = json.dumps(snap)
     assert not re.search(r"_(CA|TX|WI)_[123]_evaluation", text)              # no series identifiers
     assert not re.search(r"\b20(1[1-6])-\d\d-\d\d\b", text.replace(snap["built"], ""))          # no per-day data (only the build date)

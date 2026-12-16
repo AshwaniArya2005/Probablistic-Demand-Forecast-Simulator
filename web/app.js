@@ -172,7 +172,7 @@ function renderExplanations() {
     h('p', { class: 'label' }, ex.note),
     h('details', {}, h('summary', {}, 'Table view'), table(rows)),
     h('p', {}, h('strong', {}, 'A few example predictions:')),
-    h('ul', {}, ex.examples.map((e) => h('li', {}, h('strong', {}, `${e.series} (${e.segment}): `), e.text))),
+    h('ul', {}, ex.examples.map((e) => h('li', {}, h('strong', {}, `${e.segment}: `), e.text))),
     h('p', { class: 'label' }, 'Source: ', ex.source));
 }
 

@@ -106,8 +106,11 @@ def build():
                          "Cost is unresolved: the other policies' cost minima sit at their 0.80 grid edge and cannot be extended.",
                          "Historical replay under stated assumptions; no real stock, lead-time or cost data exist. Sales are not demand."],
                 scenarios=[scenario(*s) for s in SCENARIOS], forecast_accuracy=forecast_metrics(), null_tests=null_tests())
-    (ROOT / "web").mkdir(exist_ok=True)
-    (ROOT / "web" / "snapshot.json").write_text(json.dumps(snap, indent=1), encoding="utf-8")
+    path = ROOT / "web" / "snapshot.json"
+    if path.exists():       # `explanations` is added to the snapshot by hand, not built here: a rebuild must not drop it
+        snap |= {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if k == "explanations"}
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(snap, indent=1), encoding="utf-8")
     print("wrote web/snapshot.json:", [s["id"] for s in snap["scenarios"]])
 
 

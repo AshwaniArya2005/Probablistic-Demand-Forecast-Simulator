@@ -3329,9 +3329,9 @@
    { "theme": "events", "p50": 0.011, "p90": 0.003 }
   ],
   "examples": [
-   { "series": "FOODS_2_380_CA_1_evaluation", "segment": "high velocity", "text": "P50 forecast 29.6 units (typical 27.0): recent sales level +2.3, price level +1.1, series age −1.1." },
-   { "series": "FOODS_3_724_CA_2_evaluation", "segment": "mid velocity", "text": "P50 forecast 9.2 units (typical 8.1): zero-sales stretches +0.9, recent sales level +0.7, same period last year +0.4." },
-   { "series": "HOBBIES_1_092_CA_2_evaluation", "segment": "low velocity", "text": "P50 forecast 3.1 units (typical 3.1): zero-sales stretches +0.4, same period last year −0.3, calendar −0.1." }
+   { "segment": "high velocity", "text": "P50 forecast 29.6 units (typical 27.0): recent sales level +2.3, price level +1.1, series age −1.1." },
+   { "segment": "mid velocity", "text": "P50 forecast 9.2 units (typical 8.1): zero-sales stretches +0.9, recent sales level +0.7, same period last year +0.4." },
+   { "segment": "low velocity", "text": "P50 forecast 3.1 units (typical 3.1): zero-sales stretches +0.4, same period last year −0.3, calendar −0.1." }
   ]
  },
  "null_tests": {
