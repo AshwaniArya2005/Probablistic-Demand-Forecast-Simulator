@@ -25,7 +25,7 @@ if (withQuantiles && !local && process.env.ALLOW_PUBLIC_QUANTILES !== 'confirmed
   await pool.query('DELETE FROM scenarios');
   for (const [i, s] of snap.scenarios.entries()) await pool.query('INSERT INTO scenarios (id, position, title, payload) VALUES ($1, $2, $3, $4)', [s.id, i, s.title, JSON.stringify(s)]);
   if (withQuantiles) {
-    const lines = fs.readFileSync(path.join(root, 'demo_private', 'quantiles.csv'), 'utf8').trim().split('\n').slice(1);
+    const lines = fs.readFileSync(path.join(root, 'demo_private', 'quantiles.csv'), 'utf8').trim().split(/\r?\n/).slice(1); // CRLF from pandas on Windows: a stray '\r' would make the last column (zero_run) read false
     await pool.query('DELETE FROM quantiles');
     for (let i = 0; i < lines.length; i += 500) {
       const chunk = lines.slice(i, i + 500).map((l) => l.split(','));
